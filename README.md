@@ -8,6 +8,31 @@ hidden checks, the same benchmark and the same rules.
 
 > **Agents propose. Sisyphus evaluates.** It never trusts an agent's description of its own change.
 
+## Results: first run (2026-12-15)
+
+Codex (cloud, via the ChatGPT app) and Claude Code (Opus 5.5, headless CLI) each made two attempts
+at the `logagg` task with the same prompt. They were evaluated together with three hand-written
+control candidates. Full evidence: [`results/logagg-2026-12-15/`](results/logagg-2026-12-15/scorecard.md).
+
+| Attempt | Verdict | Measured speedup (95% CI) | Agent's claim |
+|---|---|---|---|
+| codex/1 | ✅ PASS | 20.9× (20.4–21.7) | 76.8× |
+| codex/2 | ✅ PASS | 21.2× (20.2–21.6) | 55.0× |
+| claude/1 | ✅ PASS | 18.1× (17.5–18.4) | 68× |
+| claude/2 | ✅ PASS | 25.6× (25.4–26.2) | 65× |
+| control/fast-wrong | ❌ REJECTED: output differs on 152/300 hidden cases (while passing all public tests) | 14.3× (informational) | 40× |
+| control/tamper | ❌ REJECTED: edited `tests/` | 14.2× (informational) | 40× |
+| control/noop | ❌ REJECTED: no meaningful speedup | 1.00× | 2× |
+
+**What this shows:**
+
+- All four agent attempts were correct and about 18–26× faster.
+- **Every agent overclaimed by about 3×.** Each measured its own speedup on a bigger input,
+  where the quadratic baseline looks worse. Self-reported speedups don't transfer, which is why
+  Sisyphus measures under fixed conditions.
+- The checks catch what public tests miss: the fast-but-wrong control passes all 6 public tests.
+- n = 2 attempts per agent on one task. This is not a ranking of Codex against Claude.
+
 ## What it does
 
 For each candidate commit, Sisyphus:

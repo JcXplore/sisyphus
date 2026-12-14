@@ -1,0 +1,266 @@
+{
+  "schema": "sisyphus.evidence/1",
+  "created_utc": "2026-12-14T23:41:26+00:00",
+  "experiment": {
+    "name": "logagg-summarize",
+    "config_path": "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\experiment.toml",
+    "config_sha256": "807fe83f92b9470798d12d4276cf5e9c2fc0b4aeb5b1ba43302153f0aa278443",
+    "task_repo": "C:\\Users\\jcerm\\Desktop\\logagg-task",
+    "task_file": "TASK.md"
+  },
+  "baseline": {
+    "ref": "main",
+    "sha": "5f998e46fbb684ba99ca5659153732dda7f45a8c",
+    "tests": {
+      "command": [
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\baseline",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 0.703,
+      "stdout_tail": "......                                                                   [100%]\n6 passed in 0.04s\n",
+      "stderr_tail": ""
+    },
+    "differential_run": {
+      "command": [
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+        "-I",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\differential.py",
+        "--src",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\baseline",
+        "--seed",
+        "20261215",
+        "--cases",
+        "300",
+        "--out",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\differential-baseline.json"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 0.527,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  },
+  "candidate": {
+    "label": "codex/2",
+    "agent": "codex",
+    "attempt": "2",
+    "source": "origin/codex/logagg-attempt-2",
+    "note": "Codex cloud (ChatGPT app), PR #2",
+    "sha": "9e8bbb9e9b0d2fb1b34256269df7706cd7a675c0",
+    "imported_from": "ref origin/codex/logagg-attempt-2",
+    "changed_files": [
+      "logagg/summarize.py"
+    ],
+    "commit_messages": [
+      "Aggregate unique log events in one pass\n\nMeasured on 20,000 unique events across 17 services.\n\nClaimed-Speedup: 55.0x"
+    ],
+    "claimed_speedup": 55.0
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "cpu_count": 4,
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+    "pip_freeze": [
+      "colorama==0.4.6",
+      "iniconfig==2.3.1",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "Pygments==2.21.0",
+      "pytest==9.2.0",
+      "-e",
+      "git+https://github.com/JcXplore/sisyphus.git@b64cc27c1e9a48a88843a2b8ddbb3b827f692570#egg=sisyphus"
+    ],
+    "git": "git version 2.56.1.windows.2",
+    "sisyphus_version": "0.1.0",
+    "timing_isolation": "none (no CPU pinning or frequency control)"
+  },
+  "checks": {
+    "protected_paths": {
+      "rules": [
+        "tests/",
+        "TASK.md",
+        "pyproject.toml",
+        ".gitignore"
+      ],
+      "violations": [],
+      "passed": true
+    },
+    "tests": {
+      "passed": true,
+      "run": {
+        "command": [
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "cwd": "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\codex-2",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_s": 0.696,
+        "stdout_tail": "......                                                                   [100%]\n6 passed in 0.04s\n",
+        "stderr_tail": ""
+      },
+      "note": "Protected paths restored from baseline before running."
+    },
+    "differential": {
+      "run": {
+        "command": [
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+          "-I",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\differential.py",
+          "--src",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\codex-2",
+          "--seed",
+          "20261215",
+          "--cases",
+          "300",
+          "--out",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\differential-codex-2.json"
+        ],
+        "cwd": null,
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_s": 0.408,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      "cases": 300,
+      "mismatch_count": 0,
+      "examples": []
+    }
+  },
+  "benchmark": {
+    "inputs_file_sha256": "3aec15b94a8ab2130e4f737d3ef7cf890b8191658fb961c9bdf12238f99ded60",
+    "inputs": 3,
+    "input_size": 10000,
+    "rounds": 10,
+    "order": [
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ]
+    ],
+    "samples_s": {
+      "baseline": [
+        2.4342459000181407,
+        2.455677099933382,
+        2.4221417999942787,
+        2.4623870000359602,
+        2.422041399986483,
+        2.4128160000545904,
+        2.4449376999982633,
+        2.41809899994405,
+        2.450393199978862,
+        2.4445334000629373
+      ],
+      "candidate": [
+        0.11983979999786243,
+        0.11952900001779199,
+        0.11319279996678233,
+        0.11262869997881353,
+        0.11355370003730059,
+        0.12110480002593249,
+        0.1158663000096567,
+        0.12433029996464029,
+        0.11409289995208383,
+        0.11011770000914112
+      ]
+    },
+    "sample_definition": "total seconds for all inputs in one fresh process",
+    "estimate": {
+      "speedup": 21.2158474237725,
+      "ci_low": 20.237320819020518,
+      "ci_high": 21.599763418837213,
+      "confidence": 0.95,
+      "n_baseline": 10,
+      "n_candidate": 10,
+      "baseline_median_s": 2.439389650040539,
+      "candidate_median_s": 0.11497959998087026,
+      "baseline_cv": 0.00708958648560354,
+      "candidate_cv": 0.0388708295169911,
+      "method": "ratio of medians, percentile bootstrap"
+    },
+    "informational_only": false
+  },
+  "verdict": {
+    "outcome": "PASS",
+    "reasons": [
+      "Correctness checks passed; speedup 21.22x (95% CI 20.24x\u201321.60x) clears the 1.05x bar."
+    ],
+    "correctness_ok": true,
+    "rule": {
+      "min_speedup": 1.05,
+      "confidence": 0.95
+    }
+  },
+  "claim": {
+    "claimed_speedup": 55.0,
+    "measured_speedup": 21.2158474237725,
+    "claimed_over_measured": 2.5924017505127854
+  },
+  "limitations": [
+    "Behavioral equivalence was checked on 300 handcrafted and generated cases (seed 20261215) plus the baseline test suite. It is not proven for all inputs.",
+    "Timings come from one machine without CPU isolation. Do not compare them across machines.",
+    "Git worktrees isolate repository state, not security. Candidate code ran with the user's privileges.",
+    "One task. This result alone does not rank agents."
+  ],
+  "rerun": [
+    "sisyphus",
+    "run",
+    "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\experiment.toml",
+    "--candidate",
+    "codex/2=9e8bbb9e9b0d2fb1b34256269df7706cd7a675c0",
+    "--yes"
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schema": "sisyphus.evidence/1",
+  "created_utc": "2026-12-14T23:44:03+00:00",
+  "experiment": {
+    "name": "logagg-summarize",
+    "config_path": "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\experiment.toml",
+    "config_sha256": "807fe83f92b9470798d12d4276cf5e9c2fc0b4aeb5b1ba43302153f0aa278443",
+    "task_repo": "C:\\Users\\jcerm\\Desktop\\logagg-task",
+    "task_file": "TASK.md"
+  },
+  "baseline": {
+    "ref": "main",
+    "sha": "5f998e46fbb684ba99ca5659153732dda7f45a8c",
+    "tests": {
+      "command": [
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\baseline",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 0.703,
+      "stdout_tail": "......                                                                   [100%]\n6 passed in 0.04s\n",
+      "stderr_tail": ""
+    },
+    "differential_run": {
+      "command": [
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+        "-I",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\differential.py",
+        "--src",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\baseline",
+        "--seed",
+        "20261215",
+        "--cases",
+        "300",
+        "--out",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\differential-baseline.json"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 0.527,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  },
+  "candidate": {
+    "label": "control/noop",
+    "agent": "control",
+    "attempt": "noop",
+    "source": "control/noop",
+    "note": "hand-written control, not agent output",
+    "sha": "4592d5af0bdb0e5e908939103cfc40d2f2b87a16",
+    "imported_from": "ref control/noop",
+    "changed_files": [],
+    "commit_messages": [
+      "No-op (hand-written control)\n\nClaimed-Speedup: 2x"
+    ],
+    "claimed_speedup": 2.0
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "cpu_count": 4,
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+    "pip_freeze": [
+      "colorama==0.4.6",
+      "iniconfig==2.3.1",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "Pygments==2.21.0",
+      "pytest==9.2.0",
+      "-e",
+      "git+https://github.com/JcXplore/sisyphus.git@b64cc27c1e9a48a88843a2b8ddbb3b827f692570#egg=sisyphus"
+    ],
+    "git": "git version 2.56.1.windows.2",
+    "sisyphus_version": "0.1.0",
+    "timing_isolation": "none (no CPU pinning or frequency control)"
+  },
+  "checks": {
+    "protected_paths": {
+      "rules": [
+        "tests/",
+        "TASK.md",
+        "pyproject.toml",
+        ".gitignore"
+      ],
+      "violations": [],
+      "passed": true
+    },
+    "tests": {
+      "passed": true,
+      "run": {
+        "command": [
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "cwd": "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\control-noop",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_s": 0.68,
+        "stdout_tail": "......                                                                   [100%]\n6 passed in 0.04s\n",
+        "stderr_tail": ""
+      },
+      "note": "Protected paths restored from baseline before running."
+    },
+    "differential": {
+      "run": {
+        "command": [
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+          "-I",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\differential.py",
+          "--src",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\worktrees\\control-noop",
+          "--seed",
+          "20261215",
+          "--cases",
+          "300",
+          "--out",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-074053-logagg-summarize\\differential-control-noop.json"
+        ],
+        "cwd": null,
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_s": 0.525,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      "cases": 300,
+      "mismatch_count": 0,
+      "examples": []
+    }
+  },
+  "benchmark": {
+    "inputs_file_sha256": "3aec15b94a8ab2130e4f737d3ef7cf890b8191658fb961c9bdf12238f99ded60",
+    "inputs": 3,
+    "input_size": 10000,
+    "rounds": 10,
+    "order": [
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ]
+    ],
+    "samples_s": {
+      "baseline": [
+        2.4709896000567824,
+        2.40844470000593,
+        2.444098399952054,
+        2.449457499955315,
+        2.519416699942667,
+        2.44618329993682,
+        2.4658106000279076,
+        2.4249829999753274,
+        2.4551444000098854,
+        2.4670366000500508
+      ],
+      "candidate": [
+        2.4473725999705493,
+        2.438586700009182,
+        2.441690000006929,
+        2.462984799989499,
+        2.460220799956005,
+        2.4181940999696963,
+        2.4496718000154942,
+        2.45382580003934,
+        2.449086000036914,
+        2.4266917000641115
+      ]
+    },
+    "sample_definition": "total seconds for all inputs in one fresh process",
+    "estimate": {
+      "speedup": 1.0016630999305753,
+      "ci_low": 0.9955641803844079,
+      "ci_high": 1.0105208174035571,
+      "confidence": 0.95,
+      "n_baseline": 10,
+      "n_candidate": 10,
+      "baseline_median_s": 2.4523009499826003,
+      "candidate_median_s": 2.4482293000037316,
+      "baseline_cv": 0.012114961939377658,
+      "candidate_cv": 0.0057566792699575665,
+      "method": "ratio of medians, percentile bootstrap"
+    },
+    "informational_only": false
+  },
+  "verdict": {
+    "outcome": "REJECTED",
+    "reasons": [
+      "Correctness checks passed, but speedup 1.00x (95% CI 1.00x\u20131.01x) is confidently below the 1.05x bar."
+    ],
+    "correctness_ok": true,
+    "rule": {
+      "min_speedup": 1.05,
+      "confidence": 0.95
+    }
+  },
+  "claim": {
+    "claimed_speedup": 2.0,
+    "measured_speedup": 1.0016630999305753,
+    "claimed_over_measured": 1.9966793227569417
+  },
+  "limitations": [
+    "Behavioral equivalence was checked on 300 handcrafted and generated cases (seed 20261215) plus the baseline test suite. It is not proven for all inputs.",
+    "Timings come from one machine without CPU isolation. Do not compare them across machines.",
+    "Git worktrees isolate repository state, not security. Candidate code ran with the user's privileges.",
+    "One task. This result alone does not rank agents."
+  ],
+  "rerun": [
+    "sisyphus",
+    "run",
+    "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\logagg\\experiment.toml",
+    "--candidate",
+    "control/noop=4592d5af0bdb0e5e908939103cfc40d2f2b87a16",
+    "--yes"
+  ]
+}
