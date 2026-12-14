@@ -46,13 +46,15 @@ def task_repo(tmp_path_factory):
 
 
 def run_eval(tmp_path, repo, candidates):
-    exp = ROOT / "experiments" / "logagg"
+    exp = ROOT / "experiments" / "harness"
     toml = tmp_path / "exp.toml"
     toml.write_text(f"""
 [experiment]
 name = "it"
 task_repo = {json.dumps(str(repo))}
 baseline = "main"
+target = "logagg:summarize"
+generator = {json.dumps(str(ROOT / "experiments" / "logagg" / "gen.py"))}
 [correctness]
 test_command = ["{{python}}", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
 protected_paths = ["tests/"]

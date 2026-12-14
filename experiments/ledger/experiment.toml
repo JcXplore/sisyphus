@@ -1,0 +1,34 @@
+# Sisyphus experiment: optimize ledger.report without changing behavior.
+# Paths are relative to this file.
+
+[experiment]
+name = "ledger-report"
+task_repo = "../../../ledger-task"
+baseline = "main"
+task_file = "TASK.md"
+target = "ledger:report"
+generator = "gen.py"
+
+[correctness]
+test_command = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+test_timeout_s = 300
+protected_paths = ["tests/", "TASK.md", "pyproject.toml", ".gitignore"]
+
+[differential]
+harness = "../harness/differential.py"
+seed = 777
+cases = 400
+timeout_s = 600
+
+[benchmark]
+harness = "../harness/bench.py"
+seed = 9001
+inputs = 3
+input_size = 10000
+rounds = 10
+timeout_s = 300
+benchmark_rejected = true
+
+[acceptance]
+min_speedup = 1.05
+confidence = 0.95

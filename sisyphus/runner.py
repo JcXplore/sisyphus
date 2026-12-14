@@ -38,6 +38,8 @@ def load_experiment(path):
     cfg["_task_repo"] = (root / cfg["experiment"]["task_repo"]).resolve()
     cfg["_differential"] = (root / cfg["differential"]["harness"]).resolve()
     cfg["_bench"] = (root / cfg["benchmark"]["harness"]).resolve()
+    cfg["_gen"] = (root / cfg["experiment"]["generator"]).resolve()
+    cfg["_target"] = cfg["experiment"]["target"]
     return cfg
 
 
@@ -118,7 +120,8 @@ class Run:
     def _differential(self, worktree, name):
         d = self.cfg["differential"]
         out = self.dir / f"differential-{gitops.safe_label(name)}.json"
-        cmd = [self.python, "-I", self.cfg["_differential"], "--src", worktree,
+        cmd = [self.python, "-I", self.cfg["_differential"], "--gen", self.cfg["_gen"],
+               "--target", self.cfg["_target"], "--src", worktree,
                "--seed", d["seed"], "--cases", d["cases"], "--out", out]
         result = run_cmd(cmd, timeout=d.get("timeout_s", 600))
         cases = json.loads(out.read_text(encoding="utf-8"))["cases"] if result["exit_code"] == 0 else None
@@ -126,7 +129,8 @@ class Run:
 
     def _bench_once(self, worktree):
         b = self.cfg["benchmark"]
-        cmd = [self.python, "-I", self.cfg["_bench"], "run", "--src", worktree, "--inputs", self.bench_inputs]
+        cmd = [self.python, "-I", self.cfg["_bench"], "run", "--gen", self.cfg["_gen"], "--target", self.cfg["_target"],
+               "--src", worktree, "--inputs", self.bench_inputs]
         result = run_cmd(cmd, timeout=b.get("timeout_s", 300))
         if result["exit_code"] != 0:
             reason = "timed out" if result["timed_out"] else result["stderr_tail"][-500:]
@@ -161,7 +165,7 @@ class Run:
 
         b = self.cfg["benchmark"]
         self.bench_inputs = self.dir / "benchmark-inputs.json"
-        gen = run_cmd([self.python, "-I", self.cfg["_bench"], "generate", "--seed", b["seed"],
+        gen = run_cmd([self.python, "-I", self.cfg["_bench"], "generate", "--gen", self.cfg["_gen"], "--seed", b["seed"],
                        "--count", b["inputs"], "--size", b["input_size"], "--out", self.bench_inputs])
         if gen["exit_code"] != 0:
             raise RuntimeError(f"benchmark input generation failed: {gen['stderr_tail']}")
@@ -183,6 +187,10 @@ class Run:
                 "name": self.cfg["experiment"]["name"],
                 "config_path": self.cfg["_path"],
                 "config_sha256": self.cfg["_sha256"],
+                "target": self.cfg["_target"],
+                "harness_sha256": {name: sha256_file(self.cfg[key])
+                                   for name, key in (("differential", "_differential"), ("bench", "_bench"),
+                                                     ("generator", "_gen"))},
                 "task_repo": str(self.repo),
                 "task_file": self.cfg["experiment"].get("task_file"),
             },

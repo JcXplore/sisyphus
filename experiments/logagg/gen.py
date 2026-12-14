@@ -110,3 +110,7 @@ def benchmark_inputs(seed, count, size):
     """Distinct inputs of the same size: memoizing on input does not help."""
     rng = random.Random(seed)
     return [generate(rng, size, n_services=8, n_reqs=size // 4) for _ in range(count)]
+
+
+def warmup_input():
+    return generate(random.Random(0), 200)

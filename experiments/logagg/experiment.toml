@@ -6,6 +6,8 @@ name = "logagg-summarize"
 task_repo = "../../../logagg-task"
 baseline = "main"
 task_file = "TASK.md"
+target = "logagg:summarize"
+generator = "gen.py"
 
 [correctness]
 # {python} is replaced with the interpreter running Sisyphus.
@@ -15,13 +17,13 @@ test_timeout_s = 300
 protected_paths = ["tests/", "TASK.md", "pyproject.toml", ".gitignore"]
 
 [differential]
-harness = "differential.py"
+harness = "../harness/differential.py"
 seed = 20261215
 cases = 300
 timeout_s = 600
 
 [benchmark]
-harness = "bench.py"
+harness = "../harness/bench.py"
 seed = 4242
 inputs = 3           # distinct inputs per process
 input_size = 10000   # lines per input
