@@ -1,0 +1,22 @@
+[project]
+name = "sisyphus"
+version = "0.1.0"
+description = "Evaluation harness for measuring how reliably coding agents optimize software."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+sisyphus = "sisyphus.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sisyphus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
