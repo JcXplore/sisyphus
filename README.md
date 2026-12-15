@@ -130,6 +130,26 @@ python -m venv .venv
 .\.venv\Scripts\python -m pytest -q          # 14 tests, including end-to-end verdicts
 ```
 
+### See it catch bad candidates (about 1 minute per task)
+
+```powershell
+.\.venv\Scripts\python scripts\demo.py logagg     # or: ledger
+```
+
+This builds a throwaway task repo and evaluates four candidates:
+
+```
+[reference/good]     PASS: Correctness checks passed; speedup 25.02x (95% CI 24.59x–25.44x) clears the 1.05x bar.
+[control/fast-wrong] REJECTED: Output differs from baseline on 152 of 300 differential cases.
+[control/tamper]     REJECTED: Modified protected paths: tests/test_summarize.py
+[control/noop]       REJECTED: Correctness checks passed, but speedup 1.01x (95% CI 0.99x–1.02x) is confidently below the 1.05x bar.
+```
+
+The evidence lands in `runs/demo/`. `reference/good` is Claude Code's attempt 2 from the results
+above. The controls are hand-written in [`experiments/<task>/controls/`](experiments/logagg/controls/).
+
+### Evaluate real agents
+
 **1. Create the task repo, and an isolated workspace per agent attempt**
 
 ```powershell
@@ -215,6 +235,6 @@ experiments/harness/  shared differential + benchmark harnesses
 experiments/<task>/   experiment.toml + hidden input generator
 task_templates/       the repos given to agents
 results/              evidence from the runs above
-scripts/setup_task.py create task repos and agent workspaces
+scripts/               setup_task.py (task repos, agent workspaces), demo.py
 tests/                unit + end-to-end tests
 ```

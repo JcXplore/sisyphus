@@ -28,14 +28,14 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def load_experiment(path):
+def load_experiment(path, task_repo=None):
     path = Path(path).resolve()
     with open(path, "rb") as f:
         cfg = tomllib.load(f)
     root = path.parent
     cfg["_path"] = str(path)
     cfg["_sha256"] = sha256_file(path)
-    cfg["_task_repo"] = (root / cfg["experiment"]["task_repo"]).resolve()
+    cfg["_task_repo"] = Path(task_repo).resolve() if task_repo else (root / cfg["experiment"]["task_repo"]).resolve()
     cfg["_differential"] = (root / cfg["differential"]["harness"]).resolve()
     cfg["_bench"] = (root / cfg["benchmark"]["harness"]).resolve()
     cfg["_gen"] = (root / cfg["experiment"]["generator"]).resolve()
@@ -305,7 +305,8 @@ class Run:
         ]
 
     def rerun_command(self, label, sha):
-        return ["sisyphus", "run", self.cfg["_path"], "--candidate", f"{label}={sha}", "--yes"]
+        return ["sisyphus", "run", self.cfg["_path"], "--task-repo", str(self.repo),
+                "--candidate", f"{label}={sha}", "--yes"]
 
     def cleanup(self):
         if self.keep:

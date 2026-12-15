@@ -30,7 +30,7 @@ def _pairs(values, what):
 
 
 def cmd_run(args):
-    cfg = load_experiment(args.experiment)
+    cfg = load_experiment(args.experiment, task_repo=args.task_repo)
     candidates = _pairs(args.candidate, "candidate")
     notes = dict(_pairs(args.note, "note"))
     if not candidates:
@@ -87,6 +87,7 @@ def main(argv=None):
     r.add_argument("-c", "--candidate", action="append",
                    help="LABEL=SOURCE. LABEL is agent/attempt (e.g. codex/1); SOURCE is a workspace dir or git ref")
     r.add_argument("--note", action="append", help="LABEL=TEXT, e.g. model and settings used")
+    r.add_argument("--task-repo", help="override the experiment's task_repo path")
     r.add_argument("--out", default="runs")
     r.add_argument("--rounds", type=int, help="override benchmark rounds")
     r.add_argument("--keep-worktrees", action="store_true")
