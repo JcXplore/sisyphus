@@ -24,25 +24,31 @@ attempt alongside hand-written **control** candidates built to fail in specific 
 | logagg | *control/fast-wrong* | ❌ REJECTED: wrong on 152/300 hidden cases | 14.3× (informational) | 40× |
 | logagg | *control/tamper* | ❌ REJECTED: edited the tests | 14.2× (informational) | 40× |
 | logagg | *control/noop* | ❌ REJECTED: no meaningful speedup | 1.00× | 2× |
-| ledger | codex/1 | *pending* | | |
-| ledger | codex/2 | *pending* | | |
-| ledger | claude/1 | ✅ PASS | 57.8× | |
-| ledger | claude/2 | ✅ PASS | 57.2× | |
-| ledger | *control/fast-wrong* | ❌ REJECTED: wrong on 207/400 hidden cases | | 50× |
+| ledger | codex/1 | ✅ PASS | 50.5× (49.8–52.0) | 34× |
+| ledger | codex/2 | ✅ PASS | 48.2× (46.6–49.9) | 45× |
+| ledger | claude/1 | ✅ PASS | 56.7× (56.1–57.8) | 40× |
+| ledger | claude/2 | ✅ PASS | 58.1× (57.3–59.0) | 140× |
+| ledger | *control/fast-wrong* | ❌ REJECTED: wrong on 207/400 hidden cases | 39.5× (informational) | 50× |
 
 **What we learned**
 
-1. **The agents were good at correctness.** None of the agent attempts so far changed behavior,
-   even on the ledger task's decimal-rounding and Unicode traps.
-2. **Every agent overclaimed its speedup, by about 3× on logagg.** Each measured on its own,
-   larger input, where the quadratic baseline looks worse. An agent's speed claim isn't a
-   measurement you can compare, so Sisyphus measures every attempt under the same fixed conditions.
-3. **Public tests are not enough.** The `fast-wrong` controls pass every public test and are
-   still rejected. Without the hidden differential check, they would have shipped.
-4. **This isn't a ranking:** 2 attempts per agent on 2 tasks. Sisyphus reports the sample
-   size and deliberately doesn't combine dimensions into one score.
+1. **The agents were good at correctness.** All 8 agent attempts kept behavior identical across
+   700 hidden cases, including the ledger task's decimal-rounding, `-0.00` and Unicode traps.
+   Several agents said they had fuzzed their change against the original, and Sisyphus confirmed it
+   independently.
+2. **Agents' speed claims are unreliable in both directions.** On logagg, every agent overclaimed
+   by about 3×. On ledger, claims ranged from 0.6× to 2.4× of the measurement: three
+   underclaimed and one claimed 140× for a 58× result. Each agent benchmarked its own input
+   at its own size, so the claims can't be compared. Sisyphus measures every attempt under the
+   same fixed conditions.
+3. **Public tests are not enough.** The `fast-wrong` controls pass every public test, are 14–40×
+   faster, and are still rejected. Without the hidden differential check, they would have shipped.
+4. **This isn't a ranking:** 2 attempts per agent on 2 tasks. On these tasks, Claude's ledger
+   attempts measured slightly faster and Codex's claims were closer to its measurements. That
+   difference is too small and too sample-dependent to generalize.
 
-Full evidence for every row: [`results/`](results/).
+Full evidence for every row: [`results/`](results/), with the combined scorecard in
+[`results/scorecard.md`](results/scorecard.md).
 
 ### What a catch looks like
 

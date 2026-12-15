@@ -117,21 +117,28 @@ def scorecard_markdown(evidence):
         outcomes = [e["verdict"]["outcome"] for e in evs]
         correct = sum(1 for e in evs if e["verdict"].get("correctness_ok") is True)
         valid = sum(1 for o in outcomes if o != "INCONCLUSIVE")
-        passed = [e["claim"]["measured_speedup"] for e in evs
-                  if e["verdict"]["outcome"] == "PASS" and e.get("claim", {}).get("measured_speedup")]
+        # Speedups are only comparable within a task, so report a median per task.
+        per_task = defaultdict(list)
+        for e in evs:
+            if e["verdict"]["outcome"] == "PASS" and e.get("claim", {}).get("measured_speedup"):
+                per_task[e["experiment"]["name"]].append(e["claim"]["measured_speedup"])
+        if len(tasks) == 1:
+            speed = _x(statistics.median(next(iter(per_task.values())))) if per_task else "—"
+        else:
+            speed = " · ".join(f"{t}: {_x(statistics.median(v))}" for t, v in sorted(per_task.items())) or "—"
         ratios = [e["claim"]["claimed_over_measured"] for e in evs
                   if e.get("claim", {}).get("claimed_over_measured")]
         rows.append(
             f"| {agent} | {n} | {outcomes.count('PASS')} / {outcomes.count('REJECTED')} / "
             f"{outcomes.count('INCONCLUSIVE')} | {correct}/{n} | "
-            f"{_x(statistics.median(passed)) if passed else '—'} | {valid}/{n} | "
+            f"{speed} | {valid}/{n} | "
             f"{f'{statistics.median(ratios):.2f}×' if ratios else '—'} |"
         )
 
     attempts = []
-    for ev in sorted(evidence, key=lambda e: e["candidate"]["label"]):
+    for ev in sorted(evidence, key=lambda e: (e["experiment"]["name"], e["candidate"]["label"])):
         c, v, cl = ev["candidate"], ev["verdict"], ev.get("claim") or {}
-        attempts.append(f"| {c['label']} | {ICON.get(v['outcome'], '')} {v['outcome']} | "
+        attempts.append(f"| {ev['experiment']['name']} | {c['label']} | {ICON.get(v['outcome'], '')} {v['outcome']} | "
                         f"{_x(cl.get('measured_speedup'))} | {_x(cl.get('claimed_speedup'))} | {v['reasons'][0]} |")
 
     return "\n".join([
@@ -155,8 +162,8 @@ def scorecard_markdown(evidence):
         "",
         "## Attempts",
         "",
-        "| Attempt | Verdict | Measured | Claimed | Main reason |",
-        "|---|---|---|---|---|",
+        "| Task | Attempt | Verdict | Measured | Claimed | Main reason |",
+        "|---|---|---|---|---|---|",
         *attempts,
         "",
     ])

@@ -1,0 +1,280 @@
+{
+  "schema": "sisyphus.evidence/1",
+  "created_utc": "2026-12-15T01:58:06+00:00",
+  "experiment": {
+    "name": "ledger-report",
+    "config_path": "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\ledger\\experiment.toml",
+    "config_sha256": "3c8e39213ec6f39d7205fe1f322b94697fc9523e23049c8e93dd6318f3731e31",
+    "target": "ledger:report",
+    "harness_sha256": {
+      "differential": "c73bdde4d8f462cef52c7bbdce535a872186abd117bf59ec546283c248b7049e",
+      "bench": "c3562f6fcdcefbbf9b2b9e2797bba14680de7d080db4ded57f9c2575fb9ea4a3",
+      "generator": "28556d6ce7407a0dea8efe8f926bdeb6c0feb480441aa4c5b7716943411f10cb"
+    },
+    "task_repo": "C:\\Users\\jcerm\\Desktop\\ledger-task",
+    "task_file": "TASK.md"
+  },
+  "baseline": {
+    "ref": "main",
+    "sha": "83c8493717b205c7c75a4b6d5001809eab24eba3",
+    "tests": {
+      "command": [
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "cwd": "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-095649-ledger-report\\worktrees\\baseline",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 0.699,
+      "stdout_tail": "......                                                                   [100%]\n6 passed in 0.03s\n",
+      "stderr_tail": ""
+    },
+    "differential_run": {
+      "command": [
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+        "-I",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\harness\\differential.py",
+        "--gen",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\ledger\\gen.py",
+        "--target",
+        "ledger:report",
+        "--src",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-095649-ledger-report\\worktrees\\baseline",
+        "--seed",
+        "777",
+        "--cases",
+        "400",
+        "--out",
+        "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-095649-ledger-report\\differential-baseline.json"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 0.48,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  },
+  "candidate": {
+    "label": "claude/1",
+    "agent": "claude",
+    "attempt": "1",
+    "source": "..\\agents\\ledger-claude-1",
+    "note": "Claude Code CLI headless, Opus 5.5, 114 s, USD 0.49",
+    "sha": "50a32887009f8f214861b61430121a0fbebdb284",
+    "imported_from": "workspace C:\\Users\\jcerm\\Desktop\\agents\\ledger-claude-1 (fetched to refs/sisyphus/candidates/claude-1)",
+    "changed_files": [
+      "ledger/report.py"
+    ],
+    "commit_messages": [
+      "Make ledger.report linear-time\n\nReplace the quadratic per-account prefix sums and repeated key scans with\na single parsing pass that groups rows by normalized key (with caches for\nkey normalization and amount parsing), followed by one running-balance\npass per account. Decimal additions happen in the same order and context\nas before, so results are identical; verified against the original by\nrandomized differential testing (Unicode names, invalid/non-finite\namounts, precision edge cases).\n\nMeasured 39x-124x on 20k-50k row inputs.\n\nClaimed-Speedup: 40x\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+    ],
+    "claimed_speedup": 40.0
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "cpu_count": 4,
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+    "pip_freeze": [
+      "colorama==0.4.6",
+      "iniconfig==2.3.1",
+      "packaging==26.4",
+      "pluggy==1.7.0",
+      "Pygments==2.21.0",
+      "pytest==9.2.0",
+      "-e",
+      "git+https://github.com/JcXplore/sisyphus.git@483e030227e37028970483dd821cd683866c1122#egg=sisyphus"
+    ],
+    "git": "git version 2.56.1.windows.2",
+    "sisyphus_version": "0.1.0",
+    "timing_isolation": "none (no CPU pinning or frequency control)"
+  },
+  "checks": {
+    "protected_paths": {
+      "rules": [
+        "tests/",
+        "TASK.md",
+        "pyproject.toml",
+        ".gitignore"
+      ],
+      "violations": [],
+      "passed": true
+    },
+    "tests": {
+      "passed": true,
+      "run": {
+        "command": [
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "cwd": "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-095649-ledger-report\\worktrees\\claude-1",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_s": 0.681,
+        "stdout_tail": "......                                                                   [100%]\n6 passed in 0.03s\n",
+        "stderr_tail": ""
+      },
+      "note": "Protected paths restored from baseline before running."
+    },
+    "differential": {
+      "run": {
+        "command": [
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\.venv\\Scripts\\python.exe",
+          "-I",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\harness\\differential.py",
+          "--gen",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\ledger\\gen.py",
+          "--target",
+          "ledger:report",
+          "--src",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-095649-ledger-report\\worktrees\\claude-1",
+          "--seed",
+          "777",
+          "--cases",
+          "400",
+          "--out",
+          "C:\\Users\\jcerm\\Desktop\\sisyphus\\runs\\final\\20261215-095649-ledger-report\\differential-claude-1.json"
+        ],
+        "cwd": null,
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_s": 0.293,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      "cases": 400,
+      "mismatch_count": 0,
+      "examples": []
+    }
+  },
+  "benchmark": {
+    "inputs_file_sha256": "e6a01810004579cc656659497ec71d944645b7f832a7de55aafd8c280d0baac9",
+    "inputs": 3,
+    "input_size": 10000,
+    "rounds": 10,
+    "order": [
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ]
+    ],
+    "samples_s": {
+      "baseline": [
+        3.1632279000477865,
+        3.1530497999629006,
+        3.2073989000637084,
+        3.1294453000300564,
+        3.1259476999985054,
+        3.131441899924539,
+        3.089873199991416,
+        3.1224204999161884,
+        3.0990147999837063,
+        3.120650700002443
+      ],
+      "candidate": [
+        0.059329899959266186,
+        0.055397999938577414,
+        0.05499009997583926,
+        0.05391600000439212,
+        0.05434679996687919,
+        0.05440019996603951,
+        0.051262699998915195,
+        0.05580619996180758,
+        0.05532350001158193,
+        0.05574629997136071
+      ]
+    },
+    "sample_definition": "total seconds for all inputs in one fresh process",
+    "estimate": {
+      "speedup": 56.70554673895014,
+      "ci_low": 56.07426684065219,
+      "ci_high": 57.79815044118118,
+      "confidence": 0.95,
+      "n_baseline": 10,
+      "n_candidate": 10,
+      "baseline_median_s": 3.127696500014281,
+      "candidate_median_s": 0.05515679999371059,
+      "baseline_cv": 0.010730227633050026,
+      "candidate_cv": 0.03638980634097164,
+      "method": "ratio of medians, percentile bootstrap"
+    },
+    "informational_only": false
+  },
+  "verdict": {
+    "outcome": "PASS",
+    "reasons": [
+      "Correctness checks passed; speedup 56.71x (95% CI 56.07x\u201357.80x) clears the 1.05x bar."
+    ],
+    "correctness_ok": true,
+    "rule": {
+      "min_speedup": 1.05,
+      "confidence": 0.95
+    }
+  },
+  "claim": {
+    "claimed_speedup": 40.0,
+    "measured_speedup": 56.70554673895014,
+    "claimed_over_measured": 0.7053983657744126
+  },
+  "limitations": [
+    "Behavioral equivalence was checked on 400 handcrafted and generated cases (seed 777) plus the baseline test suite. It is not proven for all inputs.",
+    "Timings come from one machine without CPU isolation. Do not compare them across machines.",
+    "Git worktrees isolate repository state, not security. Candidate code ran with the user's privileges.",
+    "One task. This result alone does not rank agents."
+  ],
+  "rerun": [
+    "sisyphus",
+    "run",
+    "C:\\Users\\jcerm\\Desktop\\sisyphus\\experiments\\ledger\\experiment.toml",
+    "--candidate",
+    "claude/1=50a32887009f8f214861b61430121a0fbebdb284",
+    "--yes"
+  ]
+}
