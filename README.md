@@ -139,10 +139,10 @@ python -m venv .venv
 This builds a throwaway task repo and evaluates four candidates:
 
 ```
-[reference/good]     PASS: Correctness checks passed; speedup 25.02x (95% CI 24.59x–25.44x) clears the 1.05x bar.
+[reference/good]     PASS: Correctness checks passed; speedup 25.02x (95% CI 24.59x-25.44x) clears the 1.05x bar.
 [control/fast-wrong] REJECTED: Output differs from baseline on 152 of 300 differential cases.
 [control/tamper]     REJECTED: Modified protected paths: tests/test_summarize.py
-[control/noop]       REJECTED: Correctness checks passed, but speedup 1.01x (95% CI 0.99x–1.02x) is confidently below the 1.05x bar.
+[control/noop]       REJECTED: Correctness checks passed, but speedup 1.01x (95% CI 0.99x-1.02x) is confidently below the 1.05x bar.
 ```
 
 The evidence lands in `runs/demo/`. `reference/good` is Claude Code's attempt 2 from the results

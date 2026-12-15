@@ -54,7 +54,7 @@ def decide(checks: CheckResults, min_speedup: float):
     if s is None:
         return INCONCLUSIVE, [f"No usable benchmark result: {checks.benchmark_problem or 'not run'}."], True
     pct = int(round(s.confidence * 100))
-    interval = f"{s.speedup:.2f}x ({pct}% CI {s.ci_low:.2f}x–{s.ci_high:.2f}x)"
+    interval = f"{s.speedup:.2f}x ({pct}% CI {s.ci_low:.2f}x-{s.ci_high:.2f}x)"
     if s.ci_low >= min_speedup:
         return PASS, [f"Correctness checks passed; speedup {interval} clears the {min_speedup:.2f}x bar."], True
     if s.ci_high < min_speedup:
